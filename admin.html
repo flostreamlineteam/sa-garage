@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SA Autocraft Admin</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#191919}
+iframe{border:0;width:100%;height:100%;display:block}
+</style>
+</head>
+<body>
+<iframe id="app" allow="clipboard-write; camera; web-share"></iframe>
+<script>
+var base = "https://script.google.com/macros/s/AKfycbwYdZD30ruHhfhuvezp3MX92eZaJRAgJO-3EoRSgAEBLr3TvxpoxaafBYGN7Fa8GdTu/exec";
+if (location.hash === "#reset") localStorage.removeItem("saPin");
+var pin = localStorage.getItem("saPin");
+if (!pin) {
+  pin = prompt("Admin PIN टाका") || "";
+  if (pin) localStorage.setItem("saPin", pin);
+}
+var id = new URLSearchParams(location.search).get("requestId") || "";
+document.getElementById("app").src =
+  base + "?key=" + encodeURIComponent(pin) + "&requestId=" + encodeURIComponent(id);
+</script>
+</body>
+</html>
